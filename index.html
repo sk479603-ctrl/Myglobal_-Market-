@@ -5,9 +5,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050507">
+<meta name="description" content="My Global Market - Buy globally, sell freely. A worldwide marketplace connecting buyers and sellers across Pakistan, Gulf countries, Europe and worldwide.">
+<meta name="keywords" content="My Global Market, worldwide marketplace, online shopping, buy and sell, Pakistan marketplace, global sellers">
+<meta name="author" content="Shehzad Khan">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sk479603-ctrl.github.io/Myglobal_-Market-/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Global Market - Worldwide Marketplace">
+<meta property="og:description" content="Buy Globally, Sell Freely. Shop and sell worldwide.">
+<meta property="og:url" content="https://sk479603-ctrl.github.io/Myglobal_-Market-/">
+<meta property="og:image" content="https://sk479603-ctrl.github.io/Myglobal_-Market-/1000139305.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="My Global Market">
+<meta name="twitter:description" content="Buy Globally, Sell Freely.">
+<meta name="twitter:image" content="https://sk479603-ctrl.github.io/Myglobal_-Market-/1000139305.jpg">
 <title>My Global Market – Worldwide Marketplace</title>
+<link rel="icon" type="image/jpeg" href="1000139305.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "OnlineStore",
+  "name": "My Global Market",
+  "url": "https://sk479603-ctrl.github.io/Myglobal_-Market-/",
+  "description": "A worldwide marketplace connecting buyers and sellers.",
+  "founder": {
+    "@type": "Person",
+    "name": "Shehzad Khan",
+    "jobTitle": "Management Audit Officer"
+  },
+  "telephone": "+923129438890"
+}
+</script>
 
 <style>
 :root{
@@ -20,6 +51,7 @@
 --border-gold:rgba(244,196,78,.55);
 }
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
 font-family:'Poppins',sans-serif;background-color:var(--bg-black);
 color:#fff;
@@ -45,6 +77,13 @@ width:58px;height:58px;border-radius:50%;
 background:radial-gradient(circle at 35% 35%,var(--gold-1),var(--gold-2) 45%,#3a2305 100%);
 display:flex;align-items:center;justify-content:center;color:#140b02;
 font-size:30px;box-shadow:0 0 22px rgba(244,196,78,.6)
+}
+.brand-photo{
+width:76px;height:76px;min-width:76px;
+border-radius:50%;object-fit:cover;object-position:center;
+border:2px solid var(--gold-2);
+box-shadow:0 0 22px rgba(244,196,78,.6);
+background:#0a0a0c;display:block
 }
 .brand-info h1{font-size:1.65rem;line-height:1.1;letter-spacing:.5px}
 .brand-info .tagline{font-size:.85rem;color:#f6df96;font-style:italic}
@@ -154,8 +193,6 @@ transition:transform .2s,box-shadow .2s
 .cat-card:hover{transform:translateY(-4px);box-shadow:0 0 22px rgba(244,196,78,.45)}
 .cat-card i{font-size:2rem;color:var(--gold-2);margin-bottom:10px;display:block}
 .cat-card span{font-size:.78rem;font-weight:500}
-
-/* Additional marketplace sections; original design theme retained */
 .section{padding:35px 4%;border-top:1px solid var(--border-gold)}
 .section-heading{text-align:center;margin-bottom:22px}
 .section-heading h2{font:700 1.9rem 'Cinzel',serif}
@@ -230,7 +267,10 @@ background:rgba(8,5,7,.95);color:#e7d7ae
 .hero-globe-ring{width:210px;height:210px}
 .hero-globe-ring i{font-size:110px}
 }
-@media(max-width:420px){.market-grid{grid-template-columns:1fr}}
+@media(max-width:420px){
+.market-grid{grid-template-columns:1fr}
+.brand-photo{width:64px;height:64px;min-width:64px}
+}
 </style>
 </head>
 
@@ -238,7 +278,7 @@ background:rgba(8,5,7,.95);color:#e7d7ae
 
 <header class="top-bar">
   <div class="brand-block">
-    <div class="globe-icon"><i class="fa-solid fa-earth-americas"></i></div>
+    <img class="brand-photo" src="1000139305.jpg" alt="Shehzad Khan - Management Audit Officer">
     <div class="brand-info">
       <h1 class="gold-text">My Global Market</h1>
       <div class="tagline">Buy Globally, Sell Freely</div>
@@ -267,7 +307,7 @@ background:rgba(8,5,7,.95);color:#e7d7ae
 
 <nav class="navbar">
   <div class="nav-links">
-    <a href="#home" class="active"> <i class="fa-solid fa-house"></i> Home</a>
+    <a href="#home" class="active"><i class="fa-solid fa-house"></i> Home</a>
     <a href="#shop">Shop</a>
     <a href="#sell">Sell</a>
     <a href="#account">My Account</a>
@@ -477,20 +517,6 @@ background:rgba(8,5,7,.95);color:#e7d7ae
 <script>
 "use strict";
 
-/*
-  MY GLOBAL MARKET - STARTER FRONT END
-
-  Commission calculation:
-  Platform commission = 10% of eligible order amount.
-  Seller share = 90% of eligible order amount.
-
-  IMPORTANT:
-  This browser-only file does NOT collect money or transfer funds.
-  Real automatic split payments require a secure backend, verified
-  payment gateway, webhook verification, seller payout onboarding,
-  refunds, disputes and server-side commission calculations.
-*/
-
 const COMMISSION_RATE = 0.10;
 const SHOP_OPENING_FEE = 1000;
 
@@ -593,8 +619,6 @@ function renderCart(){
   document.getElementById("cartTotal").textContent="Total: "+money(total);
 }
 
-/* DEMONSTRATION ONLY: creates a local order record.
-   It does not charge the buyer or transfer seller funds. */
 function checkoutDemo(){
   if(!cart.length){
     showMessage("Your cart is empty.");
