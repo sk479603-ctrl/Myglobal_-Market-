@@ -1,315 +1,518 @@
+
+
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Global Market | عالمی آن لائن مارکیٹ</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #0a0a0a;
-            color: #f5f5f5;
-            line-height: 1.6;
-        }
-        /* ہیڈر اور نیویگیشن */
-        header {
-            background: linear-gradient(135deg, #000000 0%, #1c1c1c 100%);
-            border-bottom: 2px solid #d4af37;
-            padding: 15px 5%;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 1px;
-        }
-        nav a {
-            color: #fcf6ba;
-            text-decoration: none;
-            margin: 0 12px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        nav a:hover {
-            color: #d4af37;
-        }
-        .btn-gold {
-            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728);
-            color: #000;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-block;
-            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
-            transition: transform 0.2s;
-        }
-        .btn-gold:hover {
-            transform: scale(1.03);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Global Market | Shop Worldwide</title>
+<meta name="description" content="My Global Market — Shop worldwide, open your store, sell products and discover global deals.">
+<meta name="theme-color" content="#080808">
 
-        /* مین بینر (Hero Section) */
-        .hero {
-            background: radial-gradient(circle at center, #1f1a0d 0%, #050505 100%);
-            text-align: center;
-            padding: 60px 20px;
-            border-bottom: 1px solid #333;
-        }
-        .hero h1 {
-            font-size: 2.5rem;
-            color: #fcf6ba;
-            margin-bottom: 15px;
-        }
-        .hero p {
-            font-size: 1.1rem;
-            color: #cccccc;
-            max-width: 700px;
-            margin: 0 auto 25px;
-        }
-        .search-bar {
-            max-width: 600px;
-            margin: 0 auto;
-            display: flex;
-            gap: 10px;
-        }
-        .search-bar input {
-            flex: 1;
-            padding: 12px 15px;
-            border-radius: 5px;
-            border: 1px solid #d4af37;
-            background: #141414;
-            color: #fff;
-            font-size: 1rem;
-        }
-
-        /* سیکشنز */
-        .container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        .section-title {
-            text-align: center;
-            font-size: 1.9rem;
-            color: #d4af37;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #333;
-            padding-bottom: 10px;
-        }
-
-        /* پراڈکٹس گرڈ */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-        }
-        .product-card {
-            background: #141414;
-            border: 1px solid #2b2b2b;
-            border-radius: 10px;
-            padding: 20px;
-            text-align: center;
-            transition: border-color 0.3s;
-        }
-        .product-card:hover {
-            border-color: #d4af37;
-        }
-        .product-img {
-            width: 100%;
-            height: 180px;
-            background: #222;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #d4af37;
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-            border: 1px dashed #444;
-        }
-        .product-title {
-            font-size: 1.2rem;
-            color: #fff;
-            margin-bottom: 8px;
-        }
-        .product-price {
-            font-size: 1.3rem;
-            color: #fcf6ba;
-            font-weight: bold;
-            margin-bottom: 15px;
-        }
-
-        /* دکان کھولنے اور کمیشن کا سیکشن */
-        .seller-box {
-            background: linear-gradient(145deg, #161616, #0d0d0d);
-            border: 2px solid #d4af37;
-            border-radius: 12px;
-            padding: 35px;
-            margin: 50px 0;
-        }
-        .rules-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 25px 0;
-        }
-        .rule-card {
-            background: #1f1f1f;
-            padding: 20px;
-            border-radius: 8px;
-            border-right: 4px solid #d4af37;
-        }
-        .rule-card h3 {
-            color: #fcf6ba;
-            margin-bottom: 8px;
-        }
-
-        /* فارم اسٹائل */
-        .reg-form {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
-            margin-top: 25px;
-        }
-        .reg-form input, .reg-form select {
-            padding: 12px;
-            background: #0a0a0a;
-            border: 1px solid #555;
-            border-radius: 5px;
-            color: #fff;
-            font-size: 1rem;
-        }
-        .reg-form input:focus, .reg-form select:focus {
-            outline: none;
-            border-color: #d4af37;
-        }
-
-        /* پیمنٹ طریقے */
-        .payments {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 15px;
-            margin: 25px 0;
-        }
-        .pay-badge {
-            background: #1a1a1a;
-            border: 1px solid #d4af37;
-            color: #fcf6ba;
-            padding: 10px 22px;
-            border-radius: 25px;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-
-        /* مینجمنٹ آفیسر کارڈ */
-        .officer-card {
-            background: linear-gradient(135deg, #1f1a0d, #111111);
-            border: 2px solid #d4af37;
-            border-radius: 12px;
-            padding: 30px;
-            text-align: center;
-            margin-top: 40px;
-        }
-        .officer-card h2 {
-            color: #d4af37;
-            font-size: 1.6rem;
-            margin-bottom: 10px;
-        }
-        .officer-name {
-            font-size: 2rem;
-            font-weight: bold;
-            color: #ffffff;
-            margin: 10px 0;
-        }
-        .whatsapp-btn {
-            display: inline-block;
-            background-color: #25D366;
-            color: #000;
-            font-size: 1.4rem;
-            font-weight: bold;
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            margin-top: 15px;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
-        }
-
-        /* فوٹر */
-        footer {
-            background: #050505;
-            border-top: 1px solid #333;
-            text-align: center;
-            padding: 25px;
-            margin-top: 50px;
-            color: #888;
-        }
-    </style>
+<style>
+:root {
+  --black:#080808;
+  --dark:#111111;
+  --card:#171717;
+  --gold:#d8b65c;
+  --gold-light:#ffe9a0;
+  --gold-dark:#987329;
+  --white:#fffaf0;
+  --muted:#c8c0ad;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--black);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.top-header{
+  padding:17px 4%;min-height:140px;display:flex;
+  align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  background:linear-gradient(110deg,#030303,#19160e,#050505);
+  border-bottom:2px solid var(--gold-dark);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:105px;height:88px;flex-shrink:0}
+.brand-title{font-size:clamp(23px,2.6vw,36px);font-weight:900;color:var(--gold-light)}
+.brand-tagline{color:#e4d5aa;margin-top:7px;font-size:15px}
+.owner-box{
+  border:2px solid var(--gold-dark);border-radius:13px;
+  padding:10px 20px;text-align:center;color:var(--gold-light);
+}
+.owner-box small{display:block;font-size:15px}
+.owner-box strong{font-size:25px;letter-spacing:1px}
+.whatsapp{
+  display:inline-flex;align-items:center;gap:10px;
+  border:2px solid var(--gold-dark);border-radius:50px;
+  padding:9px 18px;color:var(--gold-light);
+  font-weight:bold;font-size:21px;white-space:nowrap;
+}
+.wa-icon{
+  width:39px;height:39px;border-radius:50%;
+  background:#20c66a;color:white;display:grid;place-items:center;
+}
+.main-nav{
+  min-height:62px;background:linear-gradient(90deg,#ad8230,#f5dc8c,#ad8230);
+  color:#111;display:flex;align-items:center;justify-content:center;
+  gap:clamp(15px,3vw,45px);padding:10px 15px;flex-wrap:wrap;
+  font-size:18px;font-weight:800;
+}
+.main-nav a:hover{color:white}
+.hero{
+  min-height:420px;padding:35px 5%;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  background:radial-gradient(ellipse at 75% 50%,#44320e,#17130a 35%,#070707 72%);
+  border-bottom:1px solid #493819;
+}
+.hero h1{
+  color:var(--gold-light);font-size:clamp(40px,5vw,70px);
+  line-height:1.08;margin:0 0 17px;font-weight:900;
+}
+.hero p{color:#ead69b;font-size:clamp(19px,2vw,28px)}
+.gold-button{
+  display:inline-block;border:0;border-radius:35px;
+  padding:13px 27px;color:#090909;
+  background:linear-gradient(110deg,#bd9137,#ffeba0,#bd9137);
+  font-size:19px;font-weight:900;box-shadow:0 0 20px #d8b65c55;
+}
+.hero-art{width:100%;max-width:570px;justify-self:center}
+.categories{
+  padding:20px 4%;display:flex;justify-content:center;
+  gap:15px;flex-wrap:wrap;background:#121212;
+  border-bottom:2px solid var(--gold-dark);
+}
+.category{
+  width:150px;min-height:120px;border:2px solid #806b3e;
+  border-radius:16px;background:linear-gradient(145deg,#29251c,#101010);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:8px;cursor:pointer;
+}
+.category:hover,.category.active{border-color:var(--gold-light);background:#302718}
+.category .emoji{font-size:39px}
+.category span:last-child{font-size:16px}
+.trust-bar{
+  display:flex;justify-content:center;gap:25px;flex-wrap:wrap;
+  padding:17px;background:#080808;color:#eee;font-size:17px;
+}
+.trust-bar b{color:var(--gold-light)}
+.section{max-width:1200px;margin:48px auto;padding:0 20px}
+.section-title{
+  color:var(--gold-light);font-size:30px;text-align:center;
+  margin:0 0 25px;
+}
+.toolbar{
+  display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;
+}
+.toolbar input,.toolbar select,.form-control{
+  background:#191919;color:white;border:1px solid #806b3e;
+  border-radius:9px;padding:12px;width:100%;
+}
+.toolbar input{flex:2;min-width:190px}
+.toolbar select{flex:1;min-width:150px}
+.product-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));
+  gap:18px;
+}
+.product-card{
+  background:var(--card);border:1px solid #69552d;
+  border-radius:14px;padding:15px;text-align:center;
+}
+.product-image{
+  height:145px;border-radius:10px;background:linear-gradient(145deg,#30291b,#101010);
+  display:grid;place-items:center;font-size:57px;
+}
+.product-card h3{font-size:18px;margin:13px 0 7px}
+.product-price{font-size:21px;font-weight:bold;color:var(--gold-light)}
+.product-meta{color:var(--muted);font-size:13px;margin:8px 0}
+.card-actions{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.small-button{
+  border:1px solid var(--gold-dark);border-radius:25px;
+  padding:9px 13px;background:#292214;color:var(--gold-light);
+  font-weight:bold;
+}
+.small-button.primary{background:linear-gradient(110deg,#bd9137,#f5dc8c);color:#111}
+.panel{
+  border:2px solid var(--gold-dark);border-radius:16px;
+  padding:25px;background:linear-gradient(130deg,#1c190f,#101010);
+}
+.panel p{color:#ddd;line-height:1.7}
+.panel ul{line-height:2}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.form-grid .full{grid-column:1/-1}
+.form-control:focus{outline:1px solid var(--gold-light)}
+textarea.form-control{min-height:90px;resize:vertical}
+.notice{
+  border-left:3px solid var(--gold);padding:10px 14px;
+  color:#d8cfb9;background:#1a1812;margin:15px 0;
+}
+.store-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.store-card{border:1px solid #69552d;background:#151515;padding:18px;border-radius:13px}
+.store-card h3{color:var(--gold-light);margin-top:0}
+.cart-row{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;border-bottom:1px solid #514222;padding:12px 0;
+}
+.cart-total{font-size:22px;color:var(--gold-light);font-weight:bold;text-align:right;margin:20px 0}
+.contact-panel{text-align:center}
+.contact-panel strong{display:block;font-size:27px;color:var(--gold-light)}
+footer{
+  border-top:1px solid #514222;text-align:center;
+  padding:25px;color:#bcb4a0;margin-top:45px;
+}
+.empty{text-align:center;color:#c8c0ad;padding:25px}
+.hidden{display:none!important}
+@media(max-width:850px){
+  .top-header{justify-content:center;text-align:center}
+  .brand{width:100%;justify-content:center}
+  .hero{grid-template-columns:1fr;text-align:center}
+  .hero-art{max-width:430px}
+}
+@media(max-width:540px){
+  .top-header{padding:13px 9px}
+  .brand-logo{width:70px;height:65px}
+  .brand-title{font-size:22px}
+  .brand-tagline{font-size:11px}
+  .owner-box{width:100%}
+  .owner-box strong{font-size:21px}
+  .whatsapp{font-size:17px;padding:7px 12px}
+  .hero h1{font-size:40px}
+  .category{width:calc(33.333% - 10px);min-width:88px;min-height:100px}
+  .category .emoji{font-size:30px}
+  .category span:last-child{font-size:13px}
+  .categories{gap:8px;padding:13px 7px}
+  .form-grid{grid-template-columns:1fr}
+  .form-grid .full{grid-column:auto}
+  .trust-bar{font-size:13px;gap:10px}
+}
+</style>
 </head>
+
 <body>
 
-    <!-- ہیڈر -->
-    <header>
-        <div class="logo">MY GLOBAL MARKET</div>
-        <nav>
-            <a href="#products">پراڈکٹس</a>
-            <a href="#open-shop">دکان کھولیں</a>
-            <a href="#payments">پیمنٹ طریقے</a>
-            <a href="#contact">رابطہ کریں</a>
-        </nav>
-        <a href="#open-shop" class="btn-gold">اپنی دکان بنائیں</a>
-    </header>
+<header class="top-header" id="home">
+  <div class="brand">
+    <svg class="brand-logo" viewBox="0 0 150 110" role="img" aria-label="Golden globe shopping cart logo">
+      <defs><linearGradient id="logoGold"><stop stop-color="#fff0a8"/><stop offset=".5" stop-color="#c99a37"/><stop offset="1" stop-color="#ffe9a0"/></linearGradient></defs>
+      <circle cx="48" cy="48" r="39" fill="none" stroke="url(#logoGold)" stroke-width="5"/>
+      <path d="M18 38l13-13 8 4 8-12 11 5 8 15-7 7-2 12-12 5-7 17-11-8-4-17z" fill="url(#logoGold)"/>
+      <path d="M77 49h19l8 34h33l8-25H91" fill="none" stroke="url(#logoGold)" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="111" cy="92" r="6" fill="url(#logoGold)"/><circle cx="134" cy="92" r="6" fill="url(#logoGold)"/>
+    </svg>
+    <div>
+      <div class="brand-title">My Global Market</div>
+      <div class="brand-tagline">Find Jobs • Hire Talent • Grow Globally</div>
+    </div>
+  </div>
 
-    <!-- مین بینر -->
-    <section class="hero">
-        <h1>دنیا بھر کے خریدار اور دکاندار ایک ہی پلیٹ فارم پر</h1>
-        <p>My Global Market پر اپنی آن لائن دکان کھولیں، دنیا بھر میں اپنا سامان بیچیں، اور محفوظ ادائیگی کے نظام کے ساتھ اپنا کاروبار بڑھائیں۔</p>
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="کوئی بھی چیز تلاش کریں (مثلاً: موبائل، گھڑی، کپڑے)...">
-            <button class="btn-gold" onclick="searchProduct()">تلاش کریں</button>
-        </div>
-    </section>
+  <div class="owner-box">
+    <small>MANAGEMENT OFFICER:</small>
+    <strong>SHEHZAD KHAN</strong>
+  </div>
 
-    <div class="container">
-        <!-- نمایاں پراڈکٹس -->
-        <section id="products">
-            <h2 class="section-title">نمایاں پراڈکٹس (Featured Products)</h2>
-            <div class="products-grid" id="productList">
-                <div class="product-card">
-                    <div class="product-img">لگژری گولڈ واچ</div>
-                    <h3 class="product-title">پریمیم مینز گولڈ واچ</h3>
-                    <p class="product-price">Rs. 4,500</p>
-                    <button class="btn-gold" onclick="orderNow('پریمیم مینز گولڈ واچ', 4500)">ابھی خریدیں</button>
-                </div>
-                <div class="product-card">
-                    <div class="product-img">وائرلیس ایئربڈز</div>
-                    <h3 class="product-title">پرو بلوٹوتھ ایئربڈز</h3>
-                    <p class="product-price">Rs. 3,200</p>
-                    <button class="btn-gold" onclick="orderNow('پرو بلوٹوتھ ایئربڈز', 3200)">ابھی خریدیں</button>
-                </div>
-                <div class="product-card">
-                    <div class="product-img">لیدر والٹ</div>
-                    <h3 class="product-title">اصلی لیدر بٹوہ (سیاہ)</h3>
-                    <p class="product-price">Rs. 1,800</p>
-                    <button class="btn-gold" onclick="orderNow('اصلی لیدر بٹوہ', 1800)">ابھی خریدیں</button>
-                </div>
-                <div class="product-card">
-                    <div class="product-img">اسمارٹ فون</div>
-                    <h3 class="product-title">جدید اسمارٹ فون (5G)</h3>
-                    <p class="product-price">Rs. 45,000</p>
+  <a class="whatsapp" href="https://wa.me/923129438890" target="_blank">
+    <span class="wa-icon">☎</span>0312 9438890
+  </a>
+</header>
+
+<nav class="main-nav">
+  <a href="#home">⌂ Home</a>
+  <a href="#shop">▣ Shop</a>
+  <a href="#sell">Sell on Market</a>
+  <a href="#deals">★ Deals</a>
+  <a href="#stores">Stores</a>
+  <a href="#contact">Contact</a>
+  <a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
+</nav>
+
+<main>
+<section class="hero">
+  <div>
+    <h1>Shop Worldwide<br>From Anywhere</h1>
+    <p>Better Deals • Greater Choice</p>
+    <a class="gold-button" href="#shop">Start Shopping →</a>
+  </div>
+
+  <svg class="hero-art" viewBox="0 0 600 390" role="img" aria-label="Golden globe and shopping cart illustration">
+    <defs>
+      <radialGradient id="earth"><stop stop-color="#fff0a5"/><stop offset=".48" stop-color="#c69b3c"/><stop offset="1" stop-color="#17130b"/></radialGradient>
+      <linearGradient id="goldLine"><stop stop-color="#fff3b0"/><stop offset=".5" stop-color="#c38d2c"/><stop offset="1" stop-color="#fff0a2"/></linearGradient>
+    </defs>
+    <ellipse cx="310" cy="347" rx="235" ry="18" fill="#d49a2d" opacity=".16"/>
+    <path d="M68 261C-2 189 90 57 247 35s294 54 275 155c-8 46-53 81-104 103" fill="none" stroke="url(#goldLine)" stroke-width="4"/>
+    <circle cx="330" cy="160" r="125" fill="url(#earth)" stroke="#e8c66b" stroke-width="3"/>
+    <ellipse cx="330" cy="160" rx="56" ry="125" fill="none" stroke="#d8b65c" opacity=".55"/>
+    <ellipse cx="330" cy="160" rx="103" ry="125" fill="none" stroke="#d8b65c" opacity=".4"/>
+    <path d="M207 160h246M220 105h220M220 215h220M330 36v248" stroke="#d8b65c" opacity=".45"/>
+    <path d="M268 63l24 9 8 18-17 13-4 22-18 9-8 29-17-9-7-32 14-25-7-18zM356 52l24 13 17 26-12 21-21 3-10-18-18-7zM351 148l30-12 24 16-6 25-19 12-8 34-21-7-11-34z" fill="#17140e"/>
+    <path d="M395 217h24l24 91h-9l-18-68h-17" fill="none" stroke="url(#goldLine)" stroke-width="9"/>
+    <path d="M414 240h148l-20 73H434z" fill="none" stroke="url(#goldLine)" stroke-width="9"/>
+    <path d="M435 258h116M441 278h105M458 243l9 66M495 243v66M531 243l-8 66" stroke="#d8ad4e" stroke-width="4"/>
+    <circle cx="455" cy="329" r="15" fill="#17130b" stroke="url(#goldLine)" stroke-width="8"/>
+    <circle cx="541" cy="329" r="15" fill="#17130b" stroke="url(#goldLine)" stroke-width="8"/>
+  </svg>
+</section>
+
+<section class="categories" id="categories">
+  <button class="category active" data-category="All"><span class="emoji">🌐</span><span>All Products</span></button>
+  <button class="category" data-category="Electronics"><span class="emoji">💻</span><span>Electronics</span></button>
+  <button class="category" data-category="Fashion"><span class="emoji">👕</span><span>Fashion</span></button>
+  <button class="category" data-category="Home"><span class="emoji">🏡</span><span>Home &amp; Living</span></button>
+  <button class="category" data-category="Beauty"><span class="emoji">💄</span><span>Beauty</span></button>
+  <button class="category" data-category="Sports"><span class="emoji">⚽</span><span>Sports</span></button>
+</section>
+
+<div class="trust-bar">
+  <span>🛡 <b>Secure Payment</b></span>
+  <span>│</span>
+  <span>🚚 <b>Fast Delivery</b></span>
+  <span>│</span>
+  <span>🌍 <b>Worldwide Access</b></span>
+</div>
+
+<section class="section" id="shop">
+  <h2 class="section-title">Explore Global Products</h2>
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search products, shops or categories...">
+    <select id="countryFilter">
+      <option value="">All Countries</option>
+      <option>Pakistan</option><option>United Arab Emirates</option>
+      <option>Saudi Arabia</option><option>Qatar</option>
+      <option>United Kingdom</option><option>United States</option>
+      <option>China</option><option>Turkey</option>
+    </select>
+    <select id="sortFilter">
+      <option value="default">Sort Products</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+  <p class="empty hidden" id="noProducts">No products match your search.</p>
+</section>
+
+<section class="section" id="stores">
+  <h2 class="section-title">Global Seller Stores</h2>
+  <div class="store-list" id="storeList">
+    <div class="store-card"><h3>My Global Market Store</h3><p>Featured marketplace products</p><p>Worldwide shopping</p></div>
+    <div class="store-card"><h3>Become a Seller</h3><p>Open your own shop and reach customers around the world.</p><a class="gold-button" href="#sell">Open Your Shop</a></div>
+  </div>
+</section>
+
+<section class="section" id="sell">
+  <div class="panel">
+    <h2 class="section-title">Open Your Own Global Shop</h2>
+    <p>Join My Global Market as a seller. Submit your shop information and product details. Customers can discover your products through the marketplace.</p>
+    <div class="notice">
+      Marketplace commission model: 10% platform commission and 90% seller share on eligible sales. Actual payment settlement requires a connected payment gateway and verified seller account.
+    </div>
+    <form id="sellerForm">
+      <div class="form-grid">
+        <input class="form-control" id="sellerName" placeholder="Your full name" required>
+        <input class="form-control" id="shopName" placeholder="Shop / Business name" required>
+        <input class="form-control" id="sellerEmail" type="email" placeholder="Email address" required>
+        <input class="form-control" id="sellerPhone" placeholder="WhatsApp / Phone number" required>
+        <select class="form-control" id="sellerCountry" required>
+          <option value="">Select your country</option>
+          <option>Pakistan</option><option>United Arab Emirates</option>
+          <option>Saudi Arabia</option><option>Qatar</option>
+          <option>United Kingdom</option><option>United States</option>
+          <option>China</option><option>Turkey</option><option>Other</option>
+        </select>
+        <select class="form-control" id="sellerCategory" required>
+          <option value="">Shop category</option>
+          <option>Electronics</option><option>Fashion</option>
+          <option>Home & Living</option><option>Beauty</option>
+          <option>Sports</option><option>Other</option>
+        </select>
+        <textarea class="form-control full" id="shopDescription" placeholder="Describe your shop and products"></textarea>
+        <button class="gold-button full" type="submit">Submit Seller Application</button>
+      </div>
+    </form>
+    <p id="sellerMessage"></p>
+  </div>
+</section>
+
+<section class="section" id="add-product">
+  <div class="panel">
+    <h2 class="section-title">List a Product for Sale</h2>
+    <p>Seller product listing preview. Listings created here are saved only in this browser until a shared database is connected.</p>
+    <form id="productForm">
+      <div class="form-grid">
+        <input class="form-control" id="newProductName" placeholder="Product name" required>
+        <input class="form-control" id="newProductPrice" type="number" min="1" placeholder="Price (number)" required>
+        <select class="form-control" id="newProductCategory" required>
+          <option value="">Choose category</option>
+          <option>Electronics</option><option>Fashion</option>
+          <option>Home</option><option>Beauty</option><option>Sports</option>
+        </select>
+        <input class="form-control" id="newProductCountry" placeholder="Country">
+        <input class="form-control full" id="newProductEmoji" placeholder="Product icon (example: 🎁)">
+        <button class="gold-button full" type="submit">Add Product to This Preview</button>
+      </div>
+    </form>
+    <p id="productMessage"></p>
+  </div>
+</section>
+
+<section class="section" id="cart">
+  <div class="panel">
+    <h2 class="section-title">Your Shopping Cart</h2>
+    <div id="cartItems"><p class="empty">Your cart is currently empty.</p></div>
+    <div class="cart-total" id="cartTotal">Total: Rs. 0</div>
+    <button class="gold-button" id="checkoutButton">Continue to WhatsApp Checkout</button>
+    <p class="notice">This checkout sends an enquiry through WhatsApp. It does not collect card details or process an online payment.</p>
+  </div>
+</section>
+
+<section class="section" id="deals">
+  <h2 class="section-title">Deals &amp; Special Offers</h2>
+  <p style="text-align:center;color:#d8cfb9">Discover products from sellers around the world. Contact the seller to confirm price, availability and delivery.</p>
+</section>
+
+<section class="section" id="contact">
+  <div class="panel contact-panel">
+    <h2 class="section-title">Management &amp; Contact</h2>
+    <strong>SHEHZAD KHAN</strong>
+    <p>Management Officer — My Global Market</p>
+    <a class="whatsapp" href="https://wa.me/923129438890" target="_blank">WhatsApp: 0312 9438890</a>
+    <p style="margin-top:20px"><a href="https://www.facebook.com/share/1JS2rJkA2K/" target="_blank">Visit My Facebook Page</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  © 2026 My Global Market. All rights reserved.<br>
+  Find Jobs • Hire Talent • Grow Globally
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "923129438890";
+const COMMISSION_RATE = 0.10;
+
+let products = [
+ {id:1,name:"Premium Men's Watch",price:4500,category:"Fashion",country:"Pakistan",icon:"⌚"},
+ {id:2,name:"Pro Bluetooth Earbuds",price:3200,category:"Electronics",country:"China",icon:"🎧"},
+ {id:3,name:"Genuine Leather Wallet",price:1800,category:"Fashion",country:"Pakistan",icon:"👛"},
+ {id:4,name:"Modern 5G Smartphone",price:45000,category:"Electronics",country:"China",icon:"📱"},
+ {id:5,name:"Home Decoration Set",price:5200,category:"Home",country:"Turkey",icon:"🏡"},
+ {id:6,name:"Sports Football",price:2500,category:"Sports",country:"Pakistan",icon:"⚽"},
+ {id:7,name:"Beauty Care Kit",price:3800,category:"Beauty",country:"United Arab Emirates",icon:"💄"},
+ {id:8,name:"Travel Backpack",price:4200,category:"Fashion",country:"United Kingdom",icon:"🎒"}
+];
+
+let cart = [];
+let selectedCategory = "All";
+
+const money = value => "Rs. " + Number(value).toLocaleString("en-PK");
+
+function renderProducts(){
+ const grid=document.getElementById("productGrid");
+ const search=document.getElementById("searchInput").value.toLowerCase();
+ const country=document.getElementById("countryFilter").value;
+ let list=products.filter(p=>{
+  const matchesCategory=selectedCategory==="All"||p.category===selectedCategory;
+  const matchesSearch=(p.name+" "+p.category+" "+p.country).toLowerCase().includes(search);
+  const matchesCountry=!country||p.country===country;
+  return matchesCategory&&matchesSearch&&matchesCountry;
+ });
+ const sort=document.getElementById("sortFilter").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ grid.innerHTML="";
+ document.getElementById("noProducts").classList.toggle("hidden",list.length>0);
+ list.forEach(p=>{
+  const card=document.createElement("article");
+  card.className="product-card";
+  card.innerHTML=`
+   <div class="product-image">${p.icon||"📦"}</div>
+   <h3>${escapeHTML(p.name)}</h3>
+   <div class="product-price">${money(p.price)}</div>
+   <div class="product-meta">${escapeHTML(p.category)} • ${escapeHTML(p.country||"Worldwide")}</div>
+   <div class="card-actions">
+    <button class="small-button primary" data-add="${p.id}">Add to Cart</button>
+    <button class="small-button" data-enquire="${p.id}">Enquire</button>
+   </div>`;
+  grid.appendChild(card);
+ });
+}
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+document.getElementById("productGrid").addEventListener("click",e=>{
+ const add=e.target.dataset.add;
+ const enquire=e.target.dataset.enquire;
+ if(add){const p=products.find(x=>x.id===Number(add));if(p){cart.push(p);renderCart();}}
+ if(enquire){const p=products.find(x=>x.id===Number(enquire));if(p)window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent("I am interested in "+p.name+" ("+money(p.price)+"). Please share details."),"_blank");}
+});
+document.querySelectorAll("[data-category]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedCategory=button.dataset.category;
+  document.querySelectorAll("[data-category]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");renderProducts();
+ });
+});
+["searchInput","countryFilter","sortFilter"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",renderProducts);
+});
+function renderCart(){
+ const box=document.getElementById("cartItems");
+ document.getElementById("cartCount").textContent=cart.length;
+ if(!cart.length){box.innerHTML='<p class="empty">Your cart is currently empty.</p>';document.getElementById("cartTotal").textContent="Total: Rs. 0";return;}
+ let total=0;box.innerHTML="";
+ cart.forEach((p,index)=>{
+  total+=p.price;
+  const row=document.createElement("div");row.className="cart-row";
+  row.innerHTML=`<span>${escapeHTML(p.name)}<br><small>${money(p.price)}</small></span><button class="small-button" data-remove="${index}">Remove</button>`;
+  box.appendChild(row);
+ });
+ document.getElementById("cartTotal").textContent="Total: "+money(total);
+}
+document.getElementById("cartItems").addEventListener("click",e=>{
+ if(e.target.dataset.remove!==undefined){cart.splice(Number(e.target.dataset.remove),1);renderCart();}
+});
+document.getElementById("checkoutButton").addEventListener("click",()=>{
+ if(!cart.length){alert("Your cart is empty.");return;}
+ const total=cart.reduce((sum,p)=>sum+p.price,0);
+ const lines=cart.map(p=>p.name+" — "+money(p.price)).join("\n");
+ const message="Hello My Global Market. I want to enquire about this order:\n"+lines+"\nTotal: "+money(total)+"\nPlease confirm availability, delivery and payment options.";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+});
+document.getElementById("sellerForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const data={
+  name:document.getElementById("sellerName").value,
+  shop:document.getElementById("shopName").value,
+  email:document.getElementById("sellerEmail").value,
+  phone:document.getElementById("sellerPhone").value,
+  country:document.getElementById("sellerCountry").value,
+  category:document.getElementById("sellerCategory").value,
+  description:document.getElementById("shopDescription").value
+ };
+ const message="Seller application for My Global Market:\n"+Object.entries(data).map(([k,v])=>k+": "+v).join("\n")+"\nProposed platform commission: 10%.";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+ document.getElementById("sellerMessage").textContent="Your application details have been prepared in WhatsApp. Please send the message there.";
+});
+document.getElementById("productForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const p={
+  id:Date.now(),
+  name:document.getElementById("newProductName").value.trim(),
+  price:Number(document.getElementById("newProductPrice").value),
+  category:document.getElementById("newProductCategory").value,
+  country:document.getElementById("newProductCountry").value.trim()||"Worldwide",
+  icon:document.getElementById("newProductEmoji").value.trim()||"📦"
+ };
+ if(!p.name||p.price<=0){alert("Please enter a valid product name and price.");return;}
+ products.push(p);renderProducts();e.target.reset();
+ document.getElementById("productMessage").textContent="Product added to this browser preview. It is not yet published to all visitors.";
+});
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
