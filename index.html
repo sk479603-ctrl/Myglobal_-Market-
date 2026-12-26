@@ -12,7 +12,7 @@
 
 <meta name="theme-color" content="#080603">
 <meta name="description" content="My sk Global Market — Buy, Sell and Grow Globally. Worldwide retail and wholesale marketplace.">
-<meta property="og:title" content="My Global Market">
+<meta property="og:title" content="Mysk Global Market">
 <meta property="og:description" content="Buy • Sell • Grow Globally">
 <title>My my sk Global Market | Worldwide Marketplace</title>
 <style>
@@ -80,7 +80,7 @@ footer{border-top:1px solid var(--line);padding:28px 10px;text-align:center;colo
 <header>
 <div class="topline">PAKISTAN • GULF • EUROPE • WORLDWIDE</div>
 <div class="wrap head">
-<a class="brand" href="#home">🌐 My Global Market
+<a class="brand" href="#home">🌐 My sk Global Market
 <small>BUY • SELL • GROW GLOBALLY</small></a>
 <nav>
 <a href="#home">Home</a>
@@ -98,7 +98,7 @@ footer{border-top:1px solid var(--line);padding:28px 10px;text-align:center;colo
 <main>
 <section class="hero" id="home">
 <div class="globe">🌍</div>
-<h1>My Global Market</h1>
+<h1>My sk Global Market</h1>
 <p class="gold">Buy • Sell • Grow Globally</p>
 <p>A worldwide marketplace for buyers, sellers, retail and wholesale businesses.</p>
 <div class="hero-actions">
@@ -138,7 +138,7 @@ footer{border-top:1px solid var(--line);padding:28px 10px;text-align:center;colo
 </section>
 
 <section class="wrap" id="seller">
-<h2 class="section-title">Sell on My Global Market</h2>
+<h2 class="section-title">Sell on My sk Global Market</h2>
 <p class="subtitle">Create your shop and reach worldwide buyers</p>
 <div class="grid">
 <div class="panel">
@@ -232,7 +232,7 @@ footer{border-top:1px solid var(--line);padding:28px 10px;text-align:center;colo
 <div class="panel" style="text-align:center">
 <h2 class="gold">Shehzad Khan</h2>
 <p>Management Audit Officer</p>
-<p>Founder & Owner — My Global Market</p>
+<p>Founder & Owner — My sk Global Market</p>
 <p>WhatsApp: <b dir="ltr">0312 9438890</b></p>
 <div class="hero-actions">
 <a class="goldbtn" href="https://wa.me/923129438890" target="_blank">WhatsApp Contact</a>
@@ -243,10 +243,10 @@ footer{border-top:1px solid var(--line);padding:28px 10px;text-align:center;colo
 </main>
 
 <footer>
-<div class="brand">🌐 My Global Market</div>
+<div class="brand">🌐 My sk Global Market</div>
 <p>Buy • Sell • Grow Globally</p>
 <p>Pakistan • Gulf • Europe • Worldwide</p>
-<p>© <span id="year"></span> My Global Market. All Rights Reserved.</p>
+<p>© <span id="year"></span> My sk Global Market. All Rights Reserved.</p>
 </footer>
 
 <div class="modal" id="cartModal">
@@ -376,7 +376,7 @@ function checkout(){
 function closeModal(id){document.getElementById(id).classList.remove("show")}
 function inquire(id){
  const p=products.find(x=>x.id===id);
- const msg=`Hello My Global Market. I want information about ${p.name}. Please confirm price, stock and delivery.`;
+ const msg=`Hello My sk Global Market. I want information about ${p.name}. Please confirm price, stock and delivery.`;
  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
 document.getElementById("checkoutForm").addEventListener("submit",e=>{
@@ -386,7 +386,7 @@ document.getElementById("checkoutForm").addEventListener("submit",e=>{
  orders.push(order);
  saveData();
  const lines=cart.map(p=>`${p.name} x ${p.qty}`).join("\n");
- const msg=`MY GLOBAL MARKET ORDER REQUEST\nName: ${data.name}\nPhone: ${data.phone}\nLocation: ${data.location}\nAddress: ${data.address}\nItems:\n${lines}\nPlease confirm availability, final price and delivery.`;
+ const msg=`MY sk GLOBAL MARKET ORDER REQUEST\nName: ${data.name}\nPhone: ${data.phone}\nLocation: ${data.location}\nAddress: ${data.address}\nItems:\n${lines}\nPlease confirm availability, final price and delivery.`;
  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
  cart=[];
  saveData();
@@ -401,7 +401,7 @@ document.getElementById("sellerForm").addEventListener("submit",e=>{
  data.registrationFee=SHOP_FEE;
  sellers.push(data);
  saveData();
- const msg=`MY GLOBAL MARKET SELLER APPLICATION\nName: ${data.name}\nEmail: ${data.email}\nCountry: ${data.country}\nPhone: ${data.phone}\nShop: ${data.shop}\nDetails: ${data.details}\nShop opening fee: PKR ${SHOP_FEE}\nPlease guide me about registration and payment.`;
+ const msg=`MY sk GLOBAL MARKET SELLER APPLICATION\nName: ${data.name}\nEmail: ${data.email}\nCountry: ${data.country}\nPhone: ${data.phone}\nShop: ${data.shop}\nDetails: ${data.details}\nShop opening fee: PKR ${SHOP_FEE}\nPlease guide me about registration and payment.`;
  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
  e.target.reset();
  alert("Application saved in this browser and WhatsApp request prepared.");
