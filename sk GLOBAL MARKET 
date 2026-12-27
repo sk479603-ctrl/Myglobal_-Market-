@@ -361,7 +361,7 @@ footer strong {color:var(--light)}
    Sports
   </div>
   <div class="category" onclick="filterCategory('All')">
-   <div class="category-icon">🌍</div>
+   <div class="category-icon"></div>
    All Products
   </div>
  </div>
