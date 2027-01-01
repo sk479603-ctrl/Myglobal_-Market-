@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK Global Market</title>
+<meta name="description" content="SK Global Market - Buy, Sell and Grow Globally">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif}
+header{background:#111;padding:25px 6%;border-bottom:1px solid #d4a338}
+h1,h2{font-family:Georgia,serif;color:#ffe28a}
+h1{font-size:34px}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+a{color:#ffe28a;text-decoration:none}
+.hero{padding:45px 6%;background:linear-gradient(120deg,#17120a,#080808)}
+main{max-width:1100px;margin:auto;padding:20px}
+section{margin:35px 0}
+input,button{padding:13px;border-radius:7px;border:1px solid #80601e;background:#171717;color:white}
+button{background:#d4a338;color:#111;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#171717;border:1px solid #80601e;border-radius:10px;padding:17px}
+.price{color:#ffe28a;font-weight:bold}
+.muted{color:#bbb}
+footer{padding:25px;background:#111;border-top:1px solid #80601e;color:#bbb}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<header>
+<h1>SK GLOBAL MARKET</h1>
+<p>Buy • Sell • Grow Globally</p>
+<p>Pakistan • Gulf • Europe • Worldwide</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#shop">Shop</a>
+<a href="#sell">Sell on Market</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h2>A World of Shopping</h2>
+<p>Discover products and shops from around the world.</p>
+<input id="search" placeholder="Search products">
+<button onclick="searchProducts()">Search</button>
+<p id="connection" class="muted">Connecting to database...</p>
+</div>
+
+<main>
+<section id="shop">
+<h2>Explore Products</h2>
+<div id="products" class="grid">
+<p>Loading products...</p>
+</div>
+</section>
+
+<section>
+<h2>Global Shops</h2>
+<div id="shops" class="grid">
+<p>Loading shops...</p>
+</div>
+</section>
+
+<section id="sell" class="card">
+<h2>Sell on SK Global Market</h2>
+<p>Shop registration plan: PKR 1,000.</p>
+<p>Platform commission plan: 10% platform / 90% seller on eligible completed sales.</p>
+<p class="muted">Seller registration and automated payments are not active yet.</p>
+<a href="https://wa.me/923129438890">Contact us on WhatsApp</a>
+</section>
+
+<section id="contact" class="card">
+<h2>Owner & Contact</h2>
+<p>Shehzad Khan</p>
+<p>Management Audit Officer</p>
+<p>WhatsApp: <a href="https://wa.me/923129438890">0312 9438890</a></p>
+<p><a href="https://www.facebook.com/share/1JS2rJkA2K/">Facebook</a></p>
+</section>
+</main>
+
+<footer>
+SK Global Market © 2027
+<p>Pakistan • Gulf • Europe • Worldwide</p>
+</footer>
+
+<script>
+const SUPABASE_URL =
+"https://hgvtandgfrcsnzokgppp.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhndnRhbmRnZnJjc256b2tncHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgzOTkyNjIsImV4cCI6MjExMzk3NTI2Mn0.A8CKel7ZjzNOZMixgImiDfxjcglVzgZ7CDidNAuZipg";
+
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_ANON_KEY
+);
+
+let products = [];
+
+async function loadMarket(){
+const status = document.getElementById("connection");
+
+try{
+const p = await db
+.from("market_products")
+.select("*")
+.eq("status","active");
+
+if(p.error) throw p.error;
+
+const s = await db
+.from("market_shops")
+.select("*")
+.eq("status","active");
+
+if(s.error) throw s.error;
+
+products = p.data || [];
+
+document.getElementById("products").innerHTML =
+products.length ? products.map(item => `
+<div class="card">
+${item.image_url ? `<img src="${item.image_url}" style="width:100%;max-height:160px;object-fit:cover">` : ""}
+<h3>${escapeText(item.product_name)}</h3>
+<p class="price">${escapeText(item.currency || "PKR")} ${Number(item.price || 0).toLocaleString()}</p>
+<p class="muted">${escapeText(item.description || "")}</p>
+</div>`).join("") :
+"<p>No active products yet.</p>";
+
+document.getElementById("shops").innerHTML =
+(s.data || []).length ? s.data.map(shop => `
+<div class="card">
+<h3>${escapeText(shop.shop_name)}</h3>
+<p>${escapeText(shop.country || "")}</p>
+</div>`).join("") :
+"<p>No active shops yet.</p>";
+
+status.textContent = "Database connected successfully.";
+
+}catch(error){
+status.textContent = "Database connection error: " + error.message;
+}
+}
+
+function escapeText(value){
+return String(value).replace(/[&<>"']/g, c => ({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function searchProducts(){
+const q = document.getElementById("search").value.toLowerCase();
+const found = products.filter(p =>
+(p.product_name || "").toLowerCase().includes(q)
+);
+document.getElementById("products").innerHTML =
+found.map(item => `
+<div class="card">
+<h3>${escapeText(item.product_name)}</h3>
+<p class="price">${escapeText(item.currency || "PKR")} ${Number(item.price || 0).toLocaleString()}</p>
+</div>`).join("") || "<p>No matching products.</p>";
+}
+
+loadMarket();
+</script>
+</body>
+</html>
